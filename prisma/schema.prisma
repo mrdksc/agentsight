@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Challenge {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  status    String
+  startAt   DateTime?
+  endAt     DateTime?
+  prize     String?
+}
+
+model Registration {
+  id          String   @id @default(cuid())
+  challengeId String
+  name        String
+  email       String
+  org         String
+  createdAt   DateTime @default(now())
+}
+
+model Submission {
+  id          String   @id @default(cuid())
+  challengeId String
+  team        String
+  email       String
+  githubUrl   String?
+  notes       String?
+  zipPath     String?
+  createdAt   DateTime @default(now())
+}
